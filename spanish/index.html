@@ -1,0 +1,529 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Español A1 · Estudiar</title>
+<style>
+:root{--bg:#f7f8fa;--card:#fff;--ink:#16181d;--mut:#6a7180;--line:#e2e5ea;--acc:#2b4bd8;--accb:#e9edff;--ok:#16794a;--okb:#e3f5ec;--bad:#b3261e;--badb:#fdeceb;--warn:#8a5a00;--warnb:#fff3d6}
+@media(prefers-color-scheme:dark){:root{--bg:#121418;--card:#1b1e24;--ink:#eceef2;--mut:#9aa1b0;--line:#2b2f38;--acc:#8ea2ff;--accb:#232a4d;--ok:#6fd6a2;--okb:#17301f;--bad:#ff958d;--badb:#3a1d1b;--warn:#f0c26a;--warnb:#33290f}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{max-width:720px;margin:0 auto;padding:18px 16px 6px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+h1{font:600 1.15rem/1.2 Georgia,"Times New Roman",serif;margin:0}
+#cd{font-size:.9rem;color:var(--mut);text-align:right}
+#cd b{color:var(--acc)}
+nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
+nav div{max-width:720px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 12px}
+nav button{flex:1 0 auto;background:none;border:0;color:var(--mut);font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button.on{background:var(--accb);color:var(--acc)}
+main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
+h2{font:600 1.3rem/1.25 Georgia,serif;margin:4px 0 10px}
+h3{font-size:1rem;margin:14px 0 6px}
+p{margin:6px 0}
+.mut{color:var(--mut);font-size:.9rem}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0}
+button,select,input,textarea{font:inherit;color:inherit}
+.chip,.btn{border:1px solid var(--line);background:var(--card);padding:8px 12px;border-radius:999px;cursor:pointer}
+.chip.on{background:var(--accb);border-color:var(--acc);color:var(--acc);font-weight:600}
+.btn{border-radius:10px;font-weight:600}
+.btn.p{background:var(--acc);border-color:var(--acc);color:var(--bg)}
+.btn.ok{background:var(--okb);border-color:var(--ok);color:var(--ok)}
+.btn.no{background:var(--badb);border-color:var(--bad);color:var(--bad)}
+.btn:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+textarea{width:100%;min-height:200px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--card);font-size:1rem;line-height:1.6;resize:vertical}
+input.a,input.fix{padding:6px 8px;border:0;border-bottom:2px solid var(--acc);background:var(--accb);border-radius:6px 6px 0 0;width:9em;text-align:center;font-size:1rem}
+input.fix{width:100%;text-align:left;margin-top:8px;padding:10px}
+.big{font:500 1.35rem/1.6 Georgia,serif}
+.fl{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font:500 1.7rem/1.3 Georgia,serif;padding:20px;user-select:none}
+.fl.back{background:var(--accb);color:var(--acc)}
+.msg{padding:10px 12px;border-radius:10px;margin:10px 0}
+.msg.ok{background:var(--okb);color:var(--ok)}.msg.bad{background:var(--badb);color:var(--bad)}.msg.warn{background:var(--warnb);color:var(--warn)}
+.cnt{font-weight:700}.cnt.ok{color:var(--ok)}.cnt.warn{color:var(--warn)}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:.95rem;margin:6px 0}
+td,th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left}
+ul{margin:6px 0;padding-left:20px}
+.red{color:var(--bad)}.grn{color:var(--ok)}
+.model{background:var(--accb);border-radius:10px;padding:12px;margin-top:8px;font-family:Georgia,serif}
+@media(prefers-reduced-motion:no-preference){.fl{transition:background .15s}}
+</style>
+</head>
+<body>
+<header><h1>Español A1 · Estudiar</h1><div id="cd"></div></header>
+<nav><div id="tabs"></div></nav>
+<main id="app"></main>
+
+<script>
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+const ls={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const strip=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- DATA ---------- */
+const RAW={
+"Aspecto físico":`alto/a|tall|uzun boylu
+bajo/a|short|kısa boylu
+joven|young|genç
+mayor|old, elderly|yaşlı
+delgado/a|thin|ince
+guapo/a|good-looking|yakışıklı / güzel
+feo/a|ugly|çirkin
+moreno/a|dark-haired|esmer
+rubio/a|blond|sarışın
+castaño/a|brown-haired|kumral
+pelirrojo/a|red-haired|kızıl saçlı
+calvo/a|bald|kel
+el pelo corto / largo|short / long hair|kısa / uzun saç
+liso · ondulado · rizado|straight · wavy · curly|düz · dalgalı · kıvırcık
+los ojos verdes|green eyes|yeşil gözler
+las gafas|glasses|gözlük
+la barba|beard|sakal
+el bigote|moustache|bıyık
+el pañuelo|headscarf|başörtüsü
+las pecas|freckles|çiller
+las canas|grey hairs|beyaz saçlar`,
+"Carácter":`simpático/a|nice, friendly|sevimli
+divertido/a|fun|eğlenceli
+activo/a|active|aktif
+tímido/a|shy|utangaç
+serio/a|serious|ciddi
+aburrido/a|boring|sıkıcı
+inteligente|intelligent|zeki
+trabajador/a|hard-working|çalışkan
+generoso/a|generous|cömert
+sociable|sociable|girişken
+bastante|quite|oldukça
+un poco|a little|biraz
+muy|very|çok`,
+"Ropa y tienda":`la camiseta|T-shirt|tişört
+el jersey|jumper|kazak
+la chaqueta|jacket|ceket
+los pantalones|trousers|pantolon
+la falda|skirt|etek
+el vestido|dress|elbise
+la camisa|shirt|gömlek
+la bufanda|scarf|atkı
+el sombrero|hat|şapka
+las zapatillas|trainers|spor ayakkabı
+la talla|size|beden
+el probador|fitting room|deneme kabini
+las rebajas|sales|indirim sezonu
+el regalo|gift|hediye
+en efectivo|in cash|nakit
+con tarjeta|by card|kartla
+de lana / de algodón|wool / cotton|yün / pamuk
+de rayas · de cuadros|striped · checked|çizgili · kareli
+¿Qué desea?|What would you like?|Ne arzu edersiniz?
+Quería una camiseta.|I would like a T-shirt.|Bir tişört istiyordum.
+¿Cuánto cuesta?|How much is it?|Ne kadar?
+Me llevo la azul.|I will take the blue one.|Maviyi alıyorum.
+¿Cómo va a pagar?|How will you pay?|Nasıl ödeyeceksiniz?`,
+"Ciudad y casa":`el puerto|port|liman
+la playa|beach|plaj
+el mercado|market|pazar
+el barrio|neighbourhood|mahalle
+cerca de|near|yakın
+lejos de|far from|uzak
+al lado de|next to|yanında
+enfrente de|opposite|karşısında
+a la derecha / izquierda|on the right / left|sağda / solda
+el salón|living room|oturma odası
+la cocina|kitchen / cooking|mutfak
+el dormitorio|bedroom|yatak odası
+el baño|bathroom|banyo
+el sofá|sofa|koltuk
+la estantería|shelf|raf
+el balcón|balcony|balkon
+la ubicación|location|konum`,
+"Tiempo":`Hace frío|It is cold|Hava soğuk
+Hace calor|It is hot|Hava sıcak
+Hace sol|It is sunny|Hava güneşli
+Hace viento|It is windy|Rüzgarlı
+Llueve|It rains|Yağmur yağıyor
+Nieva|It snows|Kar yağıyor
+Está nublado|It is cloudy|Hava bulutlu
+Hay tormenta|There is a storm|Fırtına var
+Hay niebla|There is fog|Sis var
+la primavera|spring|ilkbahar
+el verano|summer|yaz
+el otoño|autumn|sonbahar
+el invierno|winter|kış`,
+"Familia y comida":`el cumpleaños|birthday|doğum günü
+Año Nuevo|New Year|yılbaşı
+celebrar|to celebrate|kutlamak
+los abuelos|grandparents|büyükanne ve büyükbaba
+el tío / la tía|uncle / aunt|amca-dayı / teyze-hala
+el primo / la prima|cousin|kuzen
+los ingredientes|ingredients|malzemeler
+la receta|recipe|tarif
+cocinar|to cook|yemek pişirmek
+el arroz|rice|pilav
+la carne|meat|et
+el pescado|fish|balık
+las verduras|vegetables|sebzeler
+el aceite|oil|yağ
+muy rico|very tasty|çok lezzetli`,
+"Conectores":`porque|because|çünkü
+por eso|that is why|bu yüzden
+pero|but|ama
+y|and|ve
+también|also|de / da
+además|besides|ayrıca
+sin embargo|however|ancak
+primero|first|önce
+después · luego|then|sonra
+por último|lastly|son olarak
+para terminar|to finish|son olarak`,
+"Verbos (yo)":`dormir (yo)|duermo|uyuyorum
+empezar (yo)|empiezo|başlıyorum
+pedir (yo)|pido|istiyorum / sipariş ediyorum
+volver (yo)|vuelvo|dönüyorum
+preferir (yo)|prefiero|tercih ediyorum
+salir (yo)|salgo|çıkıyorum
+poner (yo)|pongo|koyuyorum
+hacer (yo)|hago|yapıyorum
+traer (yo)|traigo|getiriyorum
+conocer (yo)|conozco|tanıyorum
+traducir (yo)|traduzco|çeviriyorum
+tener (yo)|tengo|sahibim
+decir (yo)|digo|söylüyorum
+ir (yo)|voy|gidiyorum
+saber (yo)|sé|biliyorum`
+};
+RAW["Preguntas y números"]=`¿Qué?|What?|Ne?
+¿Quién?|Who?|Kim?
+¿Dónde?|Where?|Nerede?
+¿Cuándo?|When?|Ne zaman?
+¿Cómo?|How? / What like?|Nasıl?
+¿Cuánto/a? · ¿Cuántos/as?|How much? · How many?|Ne kadar? · Kaç tane?
+¿Por qué?|Why?|Neden?
+¿Cuál?|Which?|Hangisi?
+¿De dónde eres?|Where are you from?|Nerelisin?
+¿Cuántos años tienes?|How old are you?|Kaç yaşındasın?
+¿A qué hora…?|At what time…?|Saat kaçta…?
+veinte · treinta · cuarenta|20 · 30 · 40|yirmi · otuz · kırk
+cincuenta · sesenta · setenta|50 · 60 · 70|elli · altmış · yetmiş
+ochenta · noventa · cien|80 · 90 · 100|seksen · doksan · yüz`;
+RAW["Rutina y tiempo libre"]=`despertarse|to wake up|uyanmak
+levantarse|to get up|kalkmak
+desayunar|to have breakfast|kahvaltı etmek
+ir a clase|to go to class|derse gitmek
+estudiar|to study|çalışmak
+leer|to read|okumak
+bailar|to dance|dans etmek
+jugar al fútbol|to play football|futbol oynamak
+escuchar música|to listen to music|müzik dinlemek
+ver películas|to watch films|film izlemek
+salir con amigos|to go out with friends|arkadaşlarla çıkmak
+acostarse|to go to bed|yatmak
+los fines de semana|at weekends|hafta sonları
+el tiempo libre|free time|boş zaman`;
+RAW["Países"]=`Turquía · turco/a|Turkey · Turkish|Türkiye · Türk
+España · español/a|Spain · Spanish|İspanya · İspanyol
+México · mexicano/a|Mexico · Mexican|Meksika · Meksikalı
+Argentina · argentino/a|Argentina · Argentine|Arjantin · Arjantinli
+Venezuela · venezolano/a|Venezuela · Venezuelan|Venezuela · Venezuelalı
+Guatemala · guatemalteco/a|Guatemala · Guatemalan|Guatemala · Guatemalalı
+Perú · peruano/a|Peru · Peruvian|Peru · Perulu
+Alemania · alemán/alemana|Germany · German|Almanya · Alman
+Francia · francés/francesa|France · French|Fransa · Fransız
+Inglaterra · inglés/inglesa|England · English|İngiltere · İngiliz
+Italia · italiano/a|Italy · Italian|İtalya · İtalyan
+Japón · japonés/japonesa|Japan · Japanese|Japonya · Japon`;
+const D={};for(const k in RAW)D[k]=RAW[k].split('\n').map(l=>l.split('|'));
+
+const FILL=[
+["Estambul ___ una ciudad enorme.","es","ser/estar/hay"],
+["En mi barrio ___ un parque muy bonito.","hay","ser/estar/hay"],
+["Mi casa ___ cerca del mar.","está","ser/estar/hay"],
+["En Gálata ___ una torre muy famosa.","hay","ser/estar/hay"],
+["Mi amiga ___ muy simpática.","es","ser/estar/hay"],
+["Kadıköy ___ en la parte asiática.","está","ser/estar/hay"],
+["¿Dónde ___ el baño?","está","ser/estar/hay"],
+["A mí ___ gusta el cine.","me","gustar"],
+["A mi amiga ___ gustan los gatos.","le","gustar"],
+["Me ___ los gatos.","gustan","gustar"],
+["A ellos no ___ gusta el fútbol.","les","gustar"],
+["A nosotros ___ encanta viajar.","nos","gustar"],
+["Le ___ bailar.","gusta","gustar"],
+["No me gusta el café. — A mí ___.","tampoco","también/tampoco"],
+["Me gusta el té. — A mí ___.","también","también/tampoco"],
+["Vivo en Kadıköy. — Yo ___.","también","también/tampoco"],
+["Estudio mucho ___ aprobar el examen.","para","por/para"],
+["Llego tarde ___ el tráfico.","por","por/para"],
+["Este regalo es ___ mi madre.","para","por/para"],
+["Llevo gafas ___ ver mejor.","para","por/para"],
+["No puedo ir a la playa ___ el frío.","por","por/para"],
+["Voy ___ cine.","al","a/al/de/del"],
+["Vengo ___ hospital.","del","a/al/de/del"],
+["El gato ___ niño es blanco.","del","a/al/de/del"],
+["Voy ___ playa.","a la","a/al/de/del"],
+["La casa ___ chica es grande.","de la","a/al/de/del"],
+["___ me encanta viajar. (mi / mí)","A mí|mí","tildes"],
+["¿___ eres de Ankara? (Tu / Tú)","Tú","tildes"],
+["Quiero un ___ con limón. (te / té)","té","tildes"],
+["¿___ quieres? (Que / Qué)","Qué","tildes"],
+["¿___ cuesta este jersey? (Cuanto / Cuánto)","Cuánto","tildes"],
+["___ es mi hermano. (El / Él)","Él","tildes"],
+["Hace ___ frío.","mucho","muy/mucho"],
+["Mi amigo es ___ alto.","muy","muy/mucho"],
+["Hay ___ cafés en mi barrio.","muchos","muy/mucho"],
+["Me gusta ___ la música.","mucho","muy/mucho"],
+["Tengo ___ amigas.","muchas","muy/mucho"],
+["La camiseta ___ de algodón.","es","es / es de / lleva"],
+["Mi hermana ___ el pelo largo.","tiene","es / tiene / lleva"],
+["Ella ___ gafas.","lleva","es / tiene / lleva"],
+["La falda ___ roja.","es","es / tiene / lleva"],
+["Los pantalones ___ de lana.","son","es / tiene / lleva"],
+["Tiene los ojos ___. (verde)","verdes","adjetivos"],
+["Mis amigas son muy ___. (divertido)","divertidas","adjetivos"],
+["Los edificios son muy ___. (alto)","altos","adjetivos"],
+["Yo ___ (dormir) nueve horas.","duermo","presente irregular"],
+["Ella ___ (querer) un café.","quiere","presente irregular"],
+["Nosotros ___ (volver) a casa a las seis.","volvemos","presente irregular"],
+["Yo ___ (hacer) los deberes.","hago","presente irregular"],
+["Yo ___ (salir) con mis amigos.","salgo","presente irregular"],
+["¿A qué hora ___ (empezar) la clase?","empieza","presente irregular"],
+["Yo ___ (conocer) a tu profesora.","conozco","presente irregular"],
+["Yo ___ (poner) la mesa.","pongo","presente irregular"],
+["Pago ___ tarjeta.","con","tienda"],
+["Pago ___ efectivo.","en","tienda"],
+["¿Cuánto ___ los pantalones?","cuestan","tienda"],
+["Hay una camiseta azul y una verde. Quiero ___ verde.","la","tienda"],
+["Me gusta mi ciudad ___ está cerca del mar.","porque","conectores"],
+["Es caro. ___, me gusta.","Sin embargo","conectores"],
+["Me gusta el mar, ___ voy a la playa.","por eso","conectores"],
+["Tengo gatos y ___ perros.","también","conectores"]
+];
+
+const FIX=[
+["Hay hace sol en Estambul.","Hoy hace sol en Estambul."],
+["Estambul es un ciudad enorme y hay mucho mezquitas.","Estambul es una ciudad enorme y hay muchas mezquitas."],
+["Mi barrio favorito es Gálata. Hay cerca del Bósforo.","Mi barrio favorito es Gálata. Está cerca del Bósforo."],
+["En Gálata está una torre muy famosa y muchos cafés.","En Gálata hay una torre muy famosa y muchos cafés."],
+["Los sábados voy a el Gran Bazar con unos amigos.","Los sábados voy al Gran Bazar con unos amigos."],
+["En el Gran Bazar la gente es muy simpatico.","En el Gran Bazar la gente es muy simpática."],
+["En una tienda hay una alfombra azul y una roja. Quiero azul.","En una tienda hay una alfombra azul y una roja. Quiero la azul."],
+["Pregunto: «¿Cuánto cuesta las alfombras?».","Pregunto: «¿Cuánto cuestan las alfombras?»."],
+["Pago en tarjeta porque no tengo efectivo.","Pago con tarjeta porque no tengo efectivo."],
+["También compro un regalo por mi madre.","También compro un regalo para mi madre."],
+["Mis alumnos son muy simpáticos. Se gusta mucho la música española.","Mis alumnos son muy simpáticos. Les gusta mucho la música española."],
+["El te turca es muy rico.","El té turco es muy rico."],
+["Kadıköy es en la parte asiática de Estambul.","Kadıköy está en la parte asiática de Estambul."],
+["¡Que bien! ¿Y tu, que tal estás?","¡Qué bien! ¿Y tú, qué tal estás?"]
+];
+
+const TOPICS=[
+{id:1,t:"Una persona: físico, carácter y gustos",w:"alto/a · el pelo · los ojos · lleva gafas · simpático/a · tímido/a · le gusta",s:["Se llama… Tiene… años. Es de…","Es alto/a y moreno/a. Tiene el pelo… y los ojos… Lleva…","Es muy… y bastante…, pero un poco…","Le gusta… / Le gustan… No le gusta nada…"]},
+{id:2,t:"Un viaje: el lugar, el tiempo y la ropa",w:"el viaje · la maleta · hace calor · llueve · la chaqueta · el bañador · el hotel",s:["Voy a… con mi familia / mis amigos.","En… hace calor/frío. Hay sol / Llueve.","En la maleta llevo unos pantalones, una chaqueta y…","Me gusta viajar porque…"]},
+{id:3,t:"Un mensaje en una página web: quién eres, cómo eres y qué buscas",w:"busco · un intercambio · un compañero de viaje · me llamo · soy de · en mi tiempo libre",s:["Hola, me llamo… Tengo… años. Soy de…","Soy una persona muy… y un poco…","En mi tiempo libre me encanta… Además, me gusta…","Busco un compañero de viaje porque…  ¡Un saludo!"]},
+{id:4,t:"Mi ciudad: dónde está, cómo es y qué hay",w:"el mar · el puerto · el barrio · hay · está cerca de · grande · famoso/a",s:["Mi ciudad es… Está en… cerca de…","En mi ciudad hay un/una… y muchos/muchas…","También hay… Además, …","Me gusta mucho mi ciudad porque…"],m:"Mi ciudad es Vigo. Está en el noroeste de España, en Galicia, cerca de Portugal. En Vigo hay un puerto muy grande y muchas playas. También hay unas islas preciosas, las Cíes. Además, en Navidad tiene unas luces muy famosas. Me gusta mucho mi ciudad porque está cerca del mar."},
+{id:5,t:"Mi casa ideal: habitaciones, muebles y ubicación",w:"la habitación · el salón · la cocina · el sofá · la cama · el balcón · está cerca de",s:["Mi casa ideal es grande y está en / cerca de…","Tiene… habitaciones, una cocina y un salón.","En el salón hay un sofá, una mesa y…","Está lejos del / cerca del… Me gusta porque…"]},
+{id:6,t:"Mi mejor amigo/a",w:"se llama · tiene · es de · lleva · le gusta · le encanta · es muy",s:["Mi mejor amigo/a se llama… Tiene… años. Es de…","Es alto/a… Tiene el pelo… y los ojos… Lleva…","Es muy… y bastante…, pero un poco…","Le encanta… Le gustan mucho… No le gusta nada… ¡A mí sí!"],m:"Mi mejor amiga se llama Antía. Tiene 34 años, es de Vigo y es profesora de música. Es alta y morena. Tiene el pelo corto y los ojos verdes, y lleva gafas. Es muy divertida y bastante activa, pero al principio es un poco tímida. Le encanta el mar y le gustan mucho los gatos de Estambul. También le gusta bailar. No le gusta nada el té. ¡A mí sí!"},
+{id:7,t:"Celebrando en familia: cumpleaños, Año Nuevo, Bayram…",w:"celebrar · la familia · los abuelos · el regalo · la fiesta · la comida · el cumpleaños",s:["En mi familia somos… Tengo… hermanos.","Celebramos el cumpleaños / Año Nuevo / el Bayram…","Comemos… y hay…  Los abuelos, tíos y primos vienen.","Me gusta porque…"]},
+{id:8,t:"Me gusta comer: un plato, ingredientes y cómo se cocina",w:"los ingredientes · el arroz · la carne · cocinar · primero · después · muy rico",s:["Mi plato favorito es… Es de…","Lleva… (ingredientes).","Primero…, después…, para terminar…","Es muy rico porque…"]}
+];
+const CONN=["porque","por eso","pero","además","también","sin embargo","primero","después","luego","por último","para terminar"];
+
+FILL.push(
+["Mi hermano ___ muy alto.","es","ser/estar/hay"],
+["¿Dónde ___ tu casa?","está","ser/estar/hay"],
+["En la habitación ___ una cama y un sofá.","hay","ser/estar/hay"],
+["A ti ___ gustan los perros.","te","gustar"],
+["A vosotros ___ gusta la pizza.","os","gustar"],
+["A mi hermano le ___ el cine.","gusta","gustar"],
+["Este jersey es ___ lana.","de","es / es de / lleva"],
+["Mi padre ___ barba.","tiene|lleva","es / tiene / lleva"],
+["Mi ciudad está ___ del mar.","cerca","lugar"],
+["Hoy ___ sol.","hace","tiempo"],
+["En invierno ___ mucho en Rusia.","nieva","tiempo"],
+["Hoy ___ nublado.","está","tiempo"],
+["Tengo veinte ___.","años","edad"],
+["Yo ___ (tener) dos hermanos.","tengo","presente irregular"],
+["Ella ___ (ir) al mercado.","va","presente irregular"],
+["Voy al mercado. ___, compro fruta.","Después|Luego","conectores"]);
+const FT=("Istanbul is a huge city.|In my neighbourhood there is a very nice park.|My house is near the sea.|In Galata there is a very famous tower.|My friend is very nice.|Kadıköy is on the Asian side.|Where is the bathroom?|I like cinema.|My friend likes cats.|I like cats.|They do not like football.|We love travelling.|He/she likes dancing.|I do not like coffee. – Me neither.|I like tea. – Me too.|I live in Kadıköy. – Me too.|I study a lot to pass the exam.|I am late because of the traffic.|This gift is for my mother.|I wear glasses to see better.|I cannot go to the beach because of the cold.|I go to the cinema.|I come from the hospital.|The boy's cat is white.|I go to the beach.|The girl's house is big.|I love travelling.|Are you from Ankara?|I want a tea with lemon.|What do you want?|How much is this jumper?|He is my brother.|It is very cold.|My friend is very tall.|There are many cafés in my neighbourhood.|I like music a lot.|I have many female friends.|The T-shirt is made of cotton.|My sister has long hair.|She wears glasses.|The skirt is red.|The trousers are made of wool.|He/she has green eyes.|My friends are very fun.|The buildings are very tall.|I sleep nine hours.|She wants a coffee.|We go back home at six.|I do my homework.|I go out with my friends.|What time does the class start?|I know your teacher.|I set the table.|I pay by card.|I pay in cash.|How much are the trousers?|There is a blue T-shirt and a green one. I want the green one.|I like my city because it is near the sea.|It is expensive. However, I like it.|I like the sea, that is why I go to the beach.|I have cats and also dogs.|My brother is very tall.|Where is your house?|In the room there is a bed and a sofa.|You like dogs.|You (pl.) like pizza.|My brother likes cinema.|This jumper is made of wool.|My father has a beard.|My city is near the sea.|It is sunny today.|In winter it snows a lot in Russia.|It is cloudy today.|I am twenty years old.|I have two brothers.|She goes to the market.|I go to the market. Then I buy fruit.").split('|');
+const RULE={"ser/estar/hay":"ser = what something is like · estar = where it is · hay = there is/are (something exists).","gustar":"Gustar is backwards: the thing liked is the subject. me/te/le/nos/os/les + gusta (singular or verb) or gustan (plural).","también/tampoco":"Same as you: también (after a positive) / tampoco (after a negative). Different: sí / no.","por/para":"para = purpose or recipient · por = cause, reason.","a/al/de/del":"a + el = al, de + el = del. With la nothing changes (a la, de la). Possession: el gato del niño.","tildes":"Accents change meaning: mi/mí, tu/tú, el/él, te/té, que/qué. Question words always carry an accent.","muy/mucho":"muy + adjective (muy alto) · mucho/a/os/as + noun, or mucho after a verb.","es / es de / lleva":"es + adjective · es de + material or pattern.","es / tiene / lleva":"es = general look · tiene = hair, eyes, beard · lleva = glasses, clothes.","adjetivos":"Adjectives agree in gender and number: alto, alta, altos, altas. Colours ending in -e/consonant only change number.","presente irregular":"Stem changes (e→ie, o→ue, e→i) do not happen in nosotros/vosotros. Yo forms: -go (hago, pongo, salgo) and -zco (conozco).","tienda":"In a shop use usted. con tarjeta, en efectivo. Plural thing → cuestan. la verde = the green one.","conectores":"porque = because · por eso = that is why · sin embargo = however · después/luego = then.","lugar":"cerca de = near · lejos de = far from · al lado de = next to · enfrente de = opposite.","tiempo":"Hace + sol/frío/calor/viento · Está nublado · Llueve / Nieva.","edad":"Age uses tener: tengo veinte años (never soy)."};
+const FE=["hay = there is. You need hoy = today: Today it is sunny in Istanbul.","ciudad is feminine → una. Plural feminine → muchas mezquitas.","Where a specific place is → está, not hay.","Saying something exists → hay una torre. Está is for a known thing's location.","a + el = al.","gente is feminine → simpática.","Use the article for 'the blue one': la azul.","Plural subject → cuestan.","Pay by card = con tarjeta (cash = en efectivo).","Recipient → para mi madre (por = reason).","Gustar: les gusta (they like). Se gusta does not exist.","té (tea) needs an accent. té is masculine → turco.","Location → está, not es.","Accents: ¡Qué bien! ¿Y tú, qué tal estás?"];
+const TE={1:{s:["Her/his name is… He/she is … years old. From…","He/she is tall and dark-haired. Has … hair and … eyes. Wears…","Is very … and quite …, but a bit …","Likes… / likes (plural)… Does not like … at all."],w:"tall · hair · eyes · wears glasses · nice · shy · likes",tip:"Order: who → looks → character → likes. Use es / tiene / lleva."},
+2:{s:["I am going to … with my family/friends.","In … it is hot/cold. It is sunny / It rains.","In my suitcase I take trousers, a jacket and…","I like travelling because…"],w:"trip · suitcase · it is hot · it rains · jacket · swimsuit · hotel",tip:"Order: where → weather → clothes → why you like it."},
+3:{s:["Hi, my name is… I am … years old. I am from…","I am a very … and a bit … person.","In my free time I love… Also, I like…","I am looking for a travel partner because… Best wishes!"],w:"I am looking for · exchange · travel partner · my name is · I am from · free time",tip:"Order: greeting → who you are → what you are like → what you want."},
+4:{s:["My city is… It is in… near…","In my city there is a… and many…","There is also… Besides, …","I like my city a lot because…"],w:"sea · port · neighbourhood · there is · near · big · famous",tip:"Use está for where it is, es for what it is like, hay for what exists."},
+5:{s:["My ideal house is big and is in / near…","It has … rooms, a kitchen and a living room.","In the living room there is a sofa, a table and…","It is near / far from… I like it because…"],w:"room · living room · kitchen · sofa · bed · balcony · near",tip:"Use tiene for rooms, hay for furniture, está for location."},
+6:{s:["My best friend is called… He/she is … years old. From…","He/she is tall… Has … hair and … eyes. Wears…","Is very … and quite …, but a bit …","Loves… Likes (plural)… Does not like … at all. I do!"],w:"is called · has · is from · wears · likes · loves · is very",tip:"Same as 'a person', in the third person: se llama, es, tiene, lleva, le gusta."},
+7:{s:["In my family we are… I have … brothers.","We celebrate the birthday / New Year / Bayram…","We eat… and there is… Grandparents, aunts, uncles and cousins come.","I like it because…"],w:"celebrate · family · grandparents · gift · party · food · birthday",tip:"Use nosotros: celebramos, comemos. Gustar: me gusta porque…"},
+8:{s:["My favourite dish is… It is from…","It has … (ingredients).","First…, then…, to finish…","It is very tasty because…"],w:"ingredients · rice · meat · to cook · first · then · very tasty",tip:"Use lleva for ingredients, and primero / después / para terminar for steps."}};
+const MOD={1:["Mi profesor se llama Carlos. Tiene 40 años y es de Sevilla. Es alto y delgado. Tiene el pelo corto y negro, y lleva barba. Es muy simpático y bastante serio, pero es divertido en clase. Le gusta el fútbol y le encanta cocinar. No le gusta nada el frío.","My teacher is called Carlos. He is 40 and from Seville. He is tall and thin. He has short black hair and wears a beard. He is very nice and quite serious, but fun in class. He likes football and loves cooking. He does not like the cold at all."],
+2:["Voy a Granada con mis amigos en abril. Está en el sur de España. Allí hace sol y hace calor. En la maleta llevo unos pantalones cortos, una camiseta, unas zapatillas y una chaqueta. Primero visitamos la Alhambra, después comemos en un restaurante. Me gusta viajar porque conozco gente nueva.","I am going to Granada with my friends in April. It is in the south of Spain. It is sunny and hot there. In my suitcase I take shorts, a T-shirt, trainers and a jacket. First we visit the Alhambra, then we eat in a restaurant. I like travelling because I meet new people."],
+3:["Hola, me llamo Ela. Tengo 19 años y soy de Estambul. Soy una persona muy activa y un poco tímida. En mi tiempo libre me encanta leer y además me gusta bailar. Busco un intercambio de español porque estudio español en la universidad. ¡Un saludo!","Hi, I am Ela. I am 19 and from Istanbul. I am a very active and a bit shy person. In my free time I love reading and I also like dancing. I am looking for a Spanish exchange because I study Spanish at university. Best wishes!"],
+5:["Mi casa ideal es grande y está cerca del mar. Tiene tres habitaciones, una cocina y un salón con un balcón. En el salón hay un sofá azul, una mesa y una estantería. También hay un jardín pequeño. Me gusta mi casa ideal porque es muy tranquila.","My ideal house is big and near the sea. It has three bedrooms, a kitchen and a living room with a balcony. In the living room there is a blue sofa, a table and a shelf. There is also a small garden. I like my ideal house because it is very quiet."],
+7:["Mi familia es grande. Tengo dos hermanos y muchos primos. En Año Nuevo celebramos en casa de mis abuelos. Hay mucha comida: carne, arroz y dulces. Además, mis tíos traen regalos. Me gusta mucho porque estamos todos juntos.","My family is big. I have two brothers and many cousins. At New Year we celebrate at my grandparents' house. There is lots of food: meat, rice and sweets. Also, my aunts and uncles bring presents. I like it a lot because we are all together."],
+8:["Mi plato favorito es la tortilla de patatas. Lleva huevos, patatas, cebolla y aceite. Primero corto las patatas. Después las frío con la cebolla. Para terminar, mezclo todo con los huevos. Es muy rica porque es sencilla.","My favourite dish is the potato omelette. It has eggs, potatoes, onion and oil. First I cut the potatoes. Then I fry them with the onion. To finish, I mix everything with the eggs. It is very tasty because it is simple."]};
+const ME={4:"My city is Vigo. It is in the north-west of Spain, in Galicia, near Portugal. In Vigo there is a very big port and many beaches. There are also some beautiful islands, the Cíes. Also, at Christmas it has very famous lights. I like my city a lot because it is near the sea.",6:"My best friend is called Antía. She is 34, from Vigo and a music teacher. She is tall and dark-haired. She has short hair and green eyes, and wears glasses. She is very fun and quite active, but at first a bit shy. She loves the sea and likes the cats of Istanbul a lot. She also likes dancing. She does not like tea at all. I do!"};
+TOPICS.forEach(t=>{if(MOD[t.id]){t.m=MOD[t.id][0];t.me=MOD[t.id][1]}else t.me=ME[t.id]});
+/* ---------- STATE / TABS ---------- */
+const S={en:ls.get('en',true),tab:ls.get('tab','w'),deck:Object.keys(D)[0],lang:1,rev:false,topic:4,sim:null,hmode:'all',hs:{ok:0,n:0},ci:0};
+const TABS=[['w','Escribir'],['f','Tarjetas'],['h','Huecos'],['c','Corregir'],['g','Guía']];
+function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('')+`<button id="enb" class="${S.en?'on':''}">English help ${S.en?'on':'off'}</button>`;
+ $('#enb').onclick=()=>{S.en=!S.en;ls.set('en',S.en);go()};
+ $$('#tabs button[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;ls.set('tab',S.tab);go()})}
+function go(){nav();({w:wr,f:fc,h:hu,c:co,g:gu})[S.tab]();scrollTo(0,0)}
+(function(){const d=Math.ceil((new Date(2026,11,14)-new Date().setHours(0,0,0,0))/864e5);
+ $('#cd').innerHTML=d>0?`Examen de escritura<br><b>lunes 14 dic · faltan ${d} día${d>1?'s':''}</b>`:d===0?'<b>¡Hoy es el examen! Suerte</b>':'Examen de escritura (14 dic)'})();
+
+/* ---------- ESCRIBIR ---------- */
+function topicCard(t){return `<div class="card"><h2>${t.t}</h2>
+<p class="mut">Palabras útiles</p><p>${t.w}</p>
+<p class="mut">Frases para empezar</p><ul>${t.s.map(x=>`<li>${x}</li>`).join('')}</ul>${S.en?`<div class="msg warn">🇬🇧 <b>Tip:</b> ${TE[t.id].tip}<br>Words: ${TE[t.id].w}<br>Starters: ${TE[t.id].s.join(' · ')}</div>`:''}
+${t.m?`<details><summary>Texto modelo (no copiar) · model text</summary><div class="model">${t.m}${S.en&&t.me?`<p class="mut" style="font-family:system-ui">🇬🇧 ${t.me}</p>`:''}</div></details>`:''}
+<h3>Tu texto <span class="mut">(120–150 palabras)</span></h3>
+<textarea data-t="${t.id}" placeholder="Escribe aquí. Sin diccionario." spellcheck="false" autocapitalize="sentences"></textarea>
+<p><span id="n${t.id}" class="cnt"></span></p>
+<div class="row"><button class="btn p" data-chk="${t.id}">Revisar mi texto</button><button class="btn" data-clr="${t.id}">Borrar</button></div>
+<div id="r${t.id}"></div></div>`}
+function wr(){
+ const cur=TOPICS.find(t=>t.id===S.topic);
+ let h=`<div class="card"><p>Examen: <b>2 textos</b> de 120–150 palabras (uno del bloque A y otro del B). Bolígrafo azul o negro, sin diccionario. Practica los 8 temas.</p>
+ <div class="row">${TOPICS.map(t=>`<button class="chip ${!S.sim&&S.topic===t.id?'on':''}" data-p="${t.id}">${t.id}. ${t.t.split(':')[0]}</button>`).join('')}</div>
+ <button class="btn" id="sim">Simulacro: sacar 4 temas</button></div>`;
+ if(S.sim){const[a,b]=S.sim;h+=`<div class="card"><p><b>Bloque A</b>: elige 1 · <b>Bloque B</b>: elige 1</p>
+ <div class="row">${[...a,...b].map((id,i)=>`<span class="mut" style="align-self:center">${i===2?'|':''}</span><button class="chip ${S.pick&&S.pick.includes(id)?'on':''}" data-pk="${id}" data-b="${i<2?0:1}">${TOPICS.find(t=>t.id===id).t.split(':')[0]}</button>`).join('')}</div></div>`;
+  (S.pick||[]).filter(Boolean).forEach(id=>h+=topicCard(TOPICS.find(t=>t.id===id)))}
+ else h+=topicCard(cur);
+ $('#app').innerHTML=h;
+ $$('[data-p]').forEach(b=>b.onclick=()=>{S.sim=null;S.topic=+b.dataset.p;wr()});
+ $('#sim').onclick=()=>{const s=shuffle(TOPICS.map(t=>t.id));S.sim=[s.slice(0,2),s.slice(2,4)];S.pick=[null,null];wr()};
+ $$('[data-pk]').forEach(b=>b.onclick=()=>{S.pick[+b.dataset.b]=+b.dataset.pk;wr()});
+ $$('textarea[data-t]').forEach(ta=>{const id=ta.dataset.t;ta.value=ls.get('d'+id,'');
+  const up=()=>{const n=words(ta.value),el=$('#n'+id);
+   el.className='cnt '+(n>=120&&n<=150?'ok':'warn');
+   el.textContent=n+' palabras'+(n<120?` · faltan ${120-n}`:n>150?' · te pasas un poco':' · ✓ bien')};
+  ta.oninput=()=>{ls.set('d'+id,ta.value);up()};up()});
+ $$('[data-chk]').forEach(b=>b.onclick=()=>{const id=b.dataset.chk;$('#r'+id).innerHTML=check($('textarea[data-t="'+id+'"]').value)});
+ $$('[data-clr]').forEach(b=>b.onclick=()=>{if(!b.dataset.s){b.dataset.s=1;b.textContent='¿Seguro? Toca otra vez';return}const id=b.dataset.clr;ls.set('d'+id,'');wr()});
+}
+const words=t=>t.trim().split(/\s+/).filter(Boolean).length;
+const RULES=[
+[/\bse gusta\b/i,"«Se gusta» no existe → le gusta / me gusta"],
+[/\b(yo|tú|él|ella) (me|te|le) gust/i,"Nunca «yo me gusta»: es «(a mí) me gusta»"],
+[/\b(me|te|le|nos|os|les) gusta (los|las|mis|tus|sus|unos|unas)\b/i,"Plural → gustan (le gustan los gatos)"],
+[/\b(me|te|le|nos|os|les) gustan (el|la|bailar|leer|cocinar|viajar|mi|tu|su)\b/i,"Singular o infinitivo → gusta"],
+[/\ben tarjeta\b/i,"con tarjeta"],[/\bcon efectivo\b/i,"en efectivo"],
+[/\bun (ciudad|casa|chica|mujer|playa|cocina|familia)\b/i,"un → una (palabra femenina)"],
+[/\b(una|la) (barrio|puerto|salón|sofá|pelo|mar)\b/i,"Género: el barrio, el puerto, el salón, el sofá, el pelo, el mar"],
+[/\bhay (está|es)\b|\bestá hay\b/i,"hay y está no van juntos"],
+[/\bes (en|cerca|lejos)\b/i,"Lugar → está (está en, está cerca de)"],
+[/\bestá (un|una|unos|unas|muchos|muchas)\b/i,"«Está una…» → hay una…"],
+[/\b(soy|eres|es) \d+ años\b/i,"Edad: tengo / tiene … años"],
+[/\bmucho (alto|alta|bonito|bonita|grande|simpático|simpática|caro|cara|bueno|buena)\b/i,"Delante de adjetivo: muy (muy alto), no mucho"],
+[/\ba el\b/i,"a + el = al"],[/\bde el\b/i,"de + el = del"],
+[/\b(tu|mi) (eres|tienes|eres)\b/i,"tú (con tilde) cuando es «sen»"],
+[/\b(tambien|ademas|mas|asi|facil|dificil|ingles|turquia|cafe|rapido|musica|telefono|sabado|despues|tambien|tiempo libre|ultimo|esta bien|que tal|que bien)\b/i,"Faltan tildes: también, además, más, así, fácil, inglés, Turquía, café, música, sábado, después, ¿qué tal?"],
+[/\b(cuanto|donde|quien|cuando) /i,"Preguntas: tilde (¿cuánto?, ¿dónde?, ¿quién?, ¿cuándo?)"],
+[/\bpor mi (madre|padre|hermano|hermana|amigo|amiga)\b/i,"Regalo/destinatario → para mi madre"],
+[/\btiene su pelo\b|\bsu pelo\b/i,"Tiene el pelo rubio (no «su pelo»)"],
+[/\b(yo también me gusta|yo me)\b/i,"Con gustar: a mí también me gusta"]
+];
+function check(t){
+ const n=words(t);if(!n)return'<div class="msg warn">Escribe algo primero.</div>';
+ let h='';const low=t.toLowerCase();
+ h+=`<div class="msg ${n>=120&&n<=150?'ok':'warn'}">${n} palabras · objetivo 120–150</div>`;
+ const used=CONN.filter(c=>new RegExp('(^|[^a-záéíóúñ])'+c+'(?![a-záéíóúñ])').test(low));
+ h+=`<div class="msg ${used.length>=3?'ok':'warn'}">Conectores usados (${used.length}): ${used.join(', ')||'ninguno'}${used.length<3?' · añade y, además, porque, por eso, también…':''}</div>`;
+ const bad=RULES.filter(([r])=>r.test(t));
+ h+=bad.length?`<div class="msg bad"><b>Posibles errores</b><ul>${bad.map(([,m])=>`<li>${m}</li>`).join('')}</ul></div>`:'<div class="msg ok">No he visto los errores típicos.</div>';
+ h+=`<p class="mut">Es solo una ayuda automática. Relee con el código del profesor: G gramática · O ortografía · V vocabulario. Lista de comprobación: mayúsculas, puntos, tildes, es/tiene/lleva, -s del plural, género (alto/alta).</p>`;
+ return h}
+
+/* ---------- TARJETAS ---------- */
+let FQ=null,FD=null,FF=false;
+function fc(){
+ const names=Object.keys(D),d=D[S.deck],known=ls.get('k_'+S.deck,[]);
+ if(FD!==S.deck||!FQ){FQ=shuffle(d.map((_,i)=>i).filter(i=>!known.includes(i)));FD=S.deck;FF=false}
+ let h=`<div class="card"><div class="row">${names.map(n=>`<button class="chip ${n===S.deck?'on':''}" data-d="${n}">${n}</button>`).join('')}</div>
+ <div class="row"><button class="chip ${S.lang===1?'on':''}" data-l="1">English</button><button class="chip ${S.lang===2?'on':''}" data-l="2">Türkçe</button><button class="chip ${S.rev?'on':''}" id="rev">Empezar por la traducción</button></div></div>`;
+ if(!FQ.length)h+=`<div class="card"><h2>¡Mazo terminado! 🎉</h2><p>Sabes las ${d.length} tarjetas.</p><button class="btn p" id="rs">Empezar de nuevo</button></div>`;
+ else{const c=d[FQ[0]],tr=c[S.lang],front=S.rev?tr:c[0],back=S.rev?c[0]:tr;
+  h+=`<div class="card fl ${FF?'back':''}" id="card" role="button" tabindex="0">${esc(FF?back:front)}</div>
+  <p class="mut" style="text-align:center">${known.length} de ${d.length} sabidas · quedan ${FQ.length} · toca la tarjeta para girarla</p>
+  <div class="row" style="justify-content:center"><button class="btn no" id="ag">Otra vez</button><button class="btn ok" id="kn">Lo sé</button></div>
+  <p style="text-align:center"><button class="chip" id="rs">Reiniciar mazo</button></p>`}
+ $('#app').innerHTML=h;
+ $$('[data-d]').forEach(b=>b.onclick=()=>{S.deck=b.dataset.d;FQ=null;fc()});
+ $$('[data-l]').forEach(b=>b.onclick=()=>{S.lang=+b.dataset.l;FF=false;fc()});
+ $('#rev').onclick=()=>{S.rev=!S.rev;FF=false;fc()};
+ const rs=$('#rs');if(rs)rs.onclick=()=>{ls.set('k_'+S.deck,[]);FQ=null;fc()};
+ const card=$('#card');if(card){const fl=()=>{FF=!FF;fc()};card.onclick=fl;card.onkeydown=e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();fl()}};
+  $('#ag').onclick=()=>{FQ.push(FQ.shift());FF=false;fc()};
+  $('#kn').onclick=()=>{known.push(FQ.shift());ls.set('k_'+S.deck,known);FF=false;fc()}}
+}
+
+/* ---------- HUECOS ---------- */
+let HQ=null,HR=null;
+function hu(){
+ const miss=ls.get('miss',[]);
+ if(!HQ||!HQ.length){const pool=S.hmode==='miss'?miss:FILL.map((_,i)=>i);HQ=shuffle(pool);HR=null}
+ let h=`<div class="card"><div class="row"><button class="chip ${S.hmode==='all'?'on':''}" data-m="all">Todos (${FILL.length})</button><button class="chip ${S.hmode==='miss'?'on':''}" data-m="miss">Solo mis fallos (${miss.length})</button></div>
+ <p class="mut">Aciertos: ${S.hs.ok} de ${S.hs.n}. Las tildes cuentan.</p></div>`;
+ if(!HQ.length)h+=`<div class="card"><p>No tienes fallos guardados. ¡Bien!</p></div>`;
+ else{const it=FILL[HQ[0]];
+  h+=`<div class="card"><p class="mut">${it[2]}</p><p class="big">${esc(it[0]).replace('___','<input class="a" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" '+(HR?'disabled':'')+'>')}</p>${S.en?`<p class="mut">🇬🇧 ${FT[HQ[0]]}<br>💡 ${RULE[it[2]]||''}</p>`:''}`;
+  if(HR)h+=`<div class="msg ${HR.k==='ok'?'ok':HR.k==='tilde'?'warn':'bad'}">${HR.k==='ok'?'¡Correcto!':HR.k==='tilde'?'Casi: revisa la tilde. Respuesta: ':'Respuesta: '}${HR.k==='ok'?'':'<b>'+it[1].split('|')[0]+'</b>'}</div><button class="btn p" id="nx">Siguiente</button>`;
+  else h+=`<button class="btn p" id="ck">Comprobar</button>`;
+  h+='</div>'}
+ $('#app').innerHTML=h;
+ $$('[data-m]').forEach(b=>b.onclick=()=>{S.hmode=b.dataset.m;HQ=null;S.hs={ok:0,n:0};hu()});
+ const ans=$('#ans'),ck=$('#ck'),nx=$('#nx');
+ if(ans&&!HR){ans.focus();ck.onclick=()=>{const v=ans.value.trim().toLowerCase();if(!v)return;
+   const a=FILL[HQ[0]][1].toLowerCase().split('|'),m=ls.get('miss',[]),i=HQ[0];
+   S.hs.n++;
+   if(a.includes(v)){HR={k:'ok'};S.hs.ok++;ls.set('miss',m.filter(x=>x!==i))}
+   else{HR={k:a.map(strip).includes(strip(v))?'tilde':'bad'};if(!m.includes(i))m.push(i);ls.set('miss',m)}
+   hu()};
+  ans.onkeydown=e=>{if(e.key==='Enter')ck.click()}}
+ if(nx){nx.focus();nx.onclick=()=>{HQ.shift();HR=null;hu()}}
+}
+
+/* ---------- CORREGIR ---------- */
+let CR=null;
+function co(){
+ const i=S.ci%FIX.length,it=FIX[i];
+ let h=`<div class="card"><p class="mut">«Corrige al profesor»: frases de su correo a Brais (${i+1} de ${FIX.length}). Escribe la frase correcta.</p>
+ <p class="big red">${esc(it[0])}</p>${S.en?`<p class="mut">🇬🇧 ${FE[i]}</p>`:''}
+ <input class="fix" id="fx" value="${CR?esc(CR.v):''}" autocomplete="off" autocapitalize="off" spellcheck="false" ${CR?'disabled':''} placeholder="Frase corregida">`;
+ if(CR)h+=`<div class="msg ${CR.ok?'ok':'bad'}">${CR.ok?'¡Correcto!':'Correcta:'} <b>${esc(it[1])}</b></div><button class="btn p" id="nx">Siguiente</button>`;
+ else h+=`<div class="row"><button class="btn p" id="ck">Comprobar</button><button class="btn" id="sh">Ver respuesta</button></div>`;
+ $('#app').innerHTML=h+'</div>';
+ const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[.!?»«"]+$/,'');
+ const fx=$('#fx'),ck=$('#ck');
+ if(!CR){fx.focus();ck.onclick=()=>{CR={v:fx.value,ok:norm(fx.value)===norm(it[1])};co()};fx.onkeydown=e=>{if(e.key==='Enter')ck.click()};$('#sh').onclick=()=>{CR={v:fx.value,ok:false};co()}}
+ else $('#nx').onclick=()=>{S.ci++;CR=null;co()}
+}
+
+/* ---------- GUÍA ---------- */
+function gu(){$('#app').innerHTML=`<div class="card"><h2>Guía rápida</h2><p class="mut">Resumen de las fichas de clase.</p>
+<details open><summary>🇬🇧 English: how to pass the writing exam</summary><ul><li>Two texts, 120–150 words each: one from block A, one from block B. Blue/black pen, no dictionary.</li><li>Write full sentences, not lists: <span class="red">✗ Soy Can. Soy sociable.</span> <span class="grn">✓ Soy Can y soy bastante sociable.</span></li><li>Plan 5–8 sentences per text and link them: y, también, además, pero, porque, por eso, primero, después, para terminar.</li><li>Typical mistakes the teacher marked: está/hay mixed up · un/una and plural -s · le gusta vs le gustan · en tarjeta (→ con) · por vs para · missing accents (qué, tú, té, también) · «su pelo» (→ el pelo).</li><li>Save 5 minutes at the end: count words, check accents, capitals and full stops.</li></ul></details>
+<details><summary>Ser · estar · hay</summary><ul><li><b>ser</b>: cómo es algo/alguien. Es una ciudad enorme. Mi amiga es simpática.</li><li><b>estar</b>: dónde está algo concreto. Mi casa está cerca del mar. Kadıköy está en la parte asiática.</li><li><b>hay</b>: existe (un/una/unos/muchos…). En Gálata hay una torre. <span class="red">✗ está una torre</span></li></ul></details>
+<details><summary>Es · tiene · lleva (aspecto físico)</summary><table><tr><td>ES</td><td>Es alto/a, joven, moreno/a, rubio/a, calvo/a</td></tr><tr><td>TIENE</td><td>Tiene el pelo largo y rizado · los ojos verdes · pecas</td></tr><tr><td>LLEVA</td><td>Lleva gafas / barba / bigote / pañuelo</td></tr></table><p><span class="red">✗ Tiene su pelo rubio</span> · <span class="grn">✓ Tiene el pelo rubio</span></p><p>muy · bastante · un poco + algo negativo (un poco serio/a)</p></details>
+<details><summary>Es / es de (ropa)</summary><ul><li><b>es</b> + adjetivo: La camiseta es roja / bonita / cómoda.</li><li><b>es de</b> + material o dibujo: es de lana, de algodón, de rayas, de cuadros.</li><li><b>lleva</b> + prenda: Lleva una camisa. (después de lleva no se dice es)</li><li>Colores: rojo/roja/rojos/rojas · verde/verdes · azul/azules · rosa no cambia.</li></ul></details>
+<details><summary>Gustar</summary><ul><li>(A mí) <b>me</b> · (a ti) <b>te</b> · (a él/ella) <b>le</b> · (a nosotros) <b>nos</b> · (a vosotros) <b>os</b> · (a ellos) <b>les</b></li><li><b>gusta</b> + singular o infinitivo: Me gusta el cine. Me gusta bailar.</li><li><b>gustan</b> + plural: Me gustan los gatos.</li><li>Igual: encantar, interesar, importar, molestar, doler, quedar.</li><li>Nunca: <span class="red">yo me gusta · se gusta · me gusta los gatos</span></li><li>Me gusta mucho la falda (no «me gusta la falda mucho»). No me gusta nada el café.</li></ul></details>
+<details><summary>También · tampoco · sí · no</summary><table><tr><th></th><th>igual</th><th>diferente</th></tr><tr><td>Vivo en Kadıköy.</td><td>Yo también.</td><td>Yo no.</td></tr><tr><td>No tengo coche.</td><td>Yo tampoco.</td><td>Yo sí.</td></tr><tr><td>Me gusta la pizza.</td><td>A mí también.</td><td>A mí no.</td></tr><tr><td>No me gusta el café.</td><td>A mí tampoco.</td><td>A mí sí.</td></tr></table></details>
+<details><summary>Por · para</summary><ul><li><b>para</b>: objetivo (para aprobar), destinatario (para mi madre), finalidad (gafas para ver mejor).</li><li><b>por</b>: causa (por el tráfico, por el frío, por reformas).</li></ul></details>
+<details><summary>A · al · a la · de · del · de la</summary><p>a + el = <b>al</b> · de + el = <b>del</b> · a la y de la no cambian. Posesión: el libro de Juan, el perro del profesor (no «Juan's»).</p></details>
+<details><summary>Muy · mucho</summary><p><b>muy</b> + adjetivo/adverbio (muy alto). <b>mucho/a/os/as</b> + nombre (muchas mezquitas) o después del verbo (me gusta mucho). Hace mucho frío.</p></details>
+<details><summary>Tildes</summary><table><tr><td>mi (benim) · mí (a mí)</td><td>tu · tú</td></tr><tr><td>el · él</td><td>te · té (çay)</td></tr><tr><td>que · qué (preguntas)</td><td>¿Cuánto? ¿Dónde? ¿Cómo? ¿Quién?</td></tr></table></details>
+<details><summary>Presente irregular</summary><ul><li>e→ie: querer, empezar, preferir, cerrar, pensar (quiero, empiezo)</li><li>o→ue: dormir, volver, poder, costar, encontrar (duermo, vuelvo)</li><li>e→i: pedir, repetir, servir (pido)</li><li>yo -go: hacer hago, poner pongo, salir salgo, traer traigo, tener tengo, venir vengo, decir digo</li><li>yo -zco: conocer conozco, traducir traduzco · saber sé · ir voy</li><li>nosotros/vosotros no cambian: volvemos, empezamos</li></ul></details>
+<details><summary>Tienda y usted</summary><ul><li>Siempre usted: ¿Qué desea? Perdone. Su tarjeta.</li><li>Con tarjeta · en efectivo · ¿Cuánto cuesta? / ¿Cuánto cuestan los pantalones? · Es para mi madre.</li><li>Está a la derecha. Quiero la verde. Me gusta mucho la falda. Es un poco cara.</li></ul></details>
+<details><summary>Conectores y código del profesor</summary><p>primero · después/luego · por último/para terminar · y · también · además · pero · sin embargo · porque · por eso</p><p><b>G</b> gramática · <b>O</b> ortografía · <b>V</b> vocabulario. Corrige con otro color, nunca con rojo.</p></details>
+</div>`}
+
+go();
+</script>
+</body>
+</html>
