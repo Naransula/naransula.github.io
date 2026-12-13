@@ -17,6 +17,8 @@ h1{font:600 1.15rem/1.2 Georgia,"Times New Roman",serif;margin:0}
 nav{position:sticky;top:0;background:var(--bg);z-index:5;border-bottom:1px solid var(--line)}
 nav div{max-width:720px;margin:0 auto;display:flex;gap:4px;overflow-x:auto;padding:6px 12px}
 nav button{flex:1 0 auto;background:none;border:0;color:var(--mut);font:inherit;font-weight:600;padding:8px 12px;border-radius:8px;cursor:pointer}
+nav button small{display:block;font-weight:400;font-size:.72rem}
+.steps{padding-left:0;list-style:none}.steps li{margin:10px 0}
 nav button.on{background:var(--accb);color:var(--acc)}
 main{max-width:720px;margin:0 auto;padding:16px 16px 60px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 14px}
@@ -54,7 +56,8 @@ ul{margin:6px 0;padding-left:20px}
 </style>
 </head>
 <body>
-<header><h1>Español A1 · Estudiar</h1><div id="cd"></div></header>
+<div id="upd" style="max-width:720px;margin:0 auto;padding:8px 16px 0;font-size:.75rem;color:var(--mut)">Updated · Actualizado: 14 Dec 2026, 01:00</div>
+<header><h1>Español A1 · Estudiar <span class="mut" style="font:400 .85rem system-ui">Study Spanish</span></h1><div id="cd"></div></header>
 <nav><div id="tabs"></div></nav>
 <main id="app"></main>
 
@@ -368,31 +371,45 @@ const MOD={1:["Mi profesor se llama Carlos. Tiene 40 años y es de Sevilla. Es a
 const ME={4:"My city is Vigo. It is in the north-west of Spain, in Galicia, near Portugal. In Vigo there is a very big port and many beaches. There are also some beautiful islands, the Cíes. Also, at Christmas it has very famous lights. I like my city a lot because it is near the sea.",6:"My best friend is called Antía. She is 34, from Vigo and a music teacher. She is tall and dark-haired. She has short hair and green eyes, and wears glasses. She is very fun and quite active, but at first a bit shy. She loves the sea and likes the cats of Istanbul a lot. She also likes dancing. She does not like tea at all. I do!"};
 TOPICS.forEach(t=>{if(MOD[t.id]){t.m=MOD[t.id][0];t.me=MOD[t.id][1]}else t.me=ME[t.id]});
 /* ---------- STATE / TABS ---------- */
-const S={en:ls.get('en',true),tab:ls.get('tab','w'),deck:Object.keys(D)[0],lang:1,rev:false,topic:4,sim:null,hmode:'all',hs:{ok:0,n:0},ci:0};
-const TABS=[['w','Escribir'],['f','Tarjetas'],['h','Huecos'],['c','Corregir'],['g','Guía']];
-function nav(){$('#tabs').innerHTML=TABS.map(([k,n])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${n}</button>`).join('')+`<button id="enb" class="${S.en?'on':''}">English help ${S.en?'on':'off'}</button>`;
+const hd=(es,en,a,b)=>`<div class="card"><h2>${es} <span class="mut">· ${en}</span></h2><p>${a}</p><p class="mut">${b}</p></div>`;
+const S={en:ls.get('en',true),tab:'s',deck:Object.keys(D)[0],lang:1,rev:false,topic:4,sim:null,hmode:'all',hs:{ok:0,n:0},ci:0};
+const TABS=[['s','Inicio','Start'],['w','Escribir','Write'],['f','Tarjetas','Cards'],['h','Huecos','Blanks'],['c','Corregir','Fix'],['g','Guía','Guide']];
+function nav(){$('#tabs').innerHTML=TABS.map(([k,n,e])=>`<button data-t="${k}" class="${S.tab===k?'on':''}">${n}<small>${e}</small></button>`).join('')+`<button id="enb" class="${S.en?'on':''}">English help ${S.en?'on':'off'}</button>`;
  $('#enb').onclick=()=>{S.en=!S.en;ls.set('en',S.en);go()};
  $$('#tabs button[data-t]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;ls.set('tab',S.tab);go()})}
-function go(){nav();({w:wr,f:fc,h:hu,c:co,g:gu})[S.tab]();scrollTo(0,0)}
+function go(){nav();({s:st,w:wr,f:fc,h:hu,c:co,g:gu})[S.tab]();scrollTo(0,0)}
 (function(){const d=Math.ceil((new Date(2026,11,14)-new Date().setHours(0,0,0,0))/864e5);
  $('#cd').innerHTML=d>0?`Examen de escritura<br><b>lunes 14 dic · faltan ${d} día${d>1?'s':''}</b>`:d===0?'<b>¡Hoy es el examen! Suerte</b>':'Examen de escritura (14 dic)'})();
 
+/* ---------- INICIO ---------- */
+function st(){
+ const step=(t,a,b)=>`<li><button class="btn" data-go="${t}">${a}</button><br><span class="mut">${b}</span></li>`;
+ $('#app').innerHTML=hd('Inicio','Start here','No estás perdido: sigue los pasos en orden. Cada botón abre una pestaña.','You are not lost: follow the steps in order. Each button opens one tab.')+
+ `<div class="card"><h2>Plan de 30 minutos <span class="mut">· 30-minute plan</span></h2><ol class="steps">
+ ${step('g','1 · Guía · Guide','Read the English box, then Ser/estar/hay, Gustar, Es/tiene/lleva. (5 min)')}
+ ${step('c','2 · Corregir · Fix','Fix 5–8 of the teacher\'s own mistakes. (5 min)')}
+ ${step('h','3 · Huecos · Blanks','Do about 15 blanks, then «Solo mis fallos» (only my mistakes). (10 min)')}
+ ${step('w','4 · Escribir · Write','Pick a topic, open the model text, write 120–150 words, press Revisar (check). (10 min)')}</ol></div>
+ <div class="card"><h2>Más tiempo <span class="mut">· More time</span></h2><p><button class="btn" data-go="f">Tarjetas · Cards</button><br><span class="mut">Learn vocabulary, 10 minutes per deck. Start with Aspecto físico, Ciudad y casa and Conectores.</span></p>
+ <p><b>El examen · The exam:</b> 2 texts, 120–150 words each, one topic from block A and one from block B. Write full sentences, use <i>es / tiene / lleva</i>, <i>hay / está</i>, <i>me gusta / me gustan</i>, and links like <i>y, además, porque, por eso</i>.</p></div>`;
+ $$('[data-go]').forEach(b=>b.onclick=()=>{S.tab=b.dataset.go;go()})}
+
 /* ---------- ESCRIBIR ---------- */
 function topicCard(t){return `<div class="card"><h2>${t.t}</h2>
-<p class="mut">Palabras útiles</p><p>${t.w}</p>
-<p class="mut">Frases para empezar</p><ul>${t.s.map(x=>`<li>${x}</li>`).join('')}</ul>${S.en?`<div class="msg warn">🇬🇧 <b>Tip:</b> ${TE[t.id].tip}<br>Words: ${TE[t.id].w}<br>Starters: ${TE[t.id].s.join(' · ')}</div>`:''}
+<p class="mut">Palabras útiles · Useful words</p><p>${t.w}</p>
+<p class="mut">Frases para empezar · Sentence starters</p><ul>${t.s.map(x=>`<li>${x}</li>`).join('')}</ul>${S.en?`<div class="msg warn">🇬🇧 <b>Tip:</b> ${TE[t.id].tip}<br>Words: ${TE[t.id].w}<br>Starters: ${TE[t.id].s.join(' · ')}</div>`:''}
 ${t.m?`<details><summary>Texto modelo (no copiar) · model text</summary><div class="model">${t.m}${S.en&&t.me?`<p class="mut" style="font-family:system-ui">🇬🇧 ${t.me}</p>`:''}</div></details>`:''}
-<h3>Tu texto <span class="mut">(120–150 palabras)</span></h3>
+<h3>Tu texto · Your text <span class="mut">(120–150 palabras · words)</span></h3>
 <textarea data-t="${t.id}" placeholder="Escribe aquí. Sin diccionario." spellcheck="false" autocapitalize="sentences"></textarea>
 <p><span id="n${t.id}" class="cnt"></span></p>
-<div class="row"><button class="btn p" data-chk="${t.id}">Revisar mi texto</button><button class="btn" data-clr="${t.id}">Borrar</button></div>
+<div class="row"><button class="btn p" data-chk="${t.id}">Revisar · Check my text</button><button class="btn" data-clr="${t.id}">Borrar · Clear</button></div>
 <div id="r${t.id}"></div></div>`}
 function wr(){
  const cur=TOPICS.find(t=>t.id===S.topic);
- let h=`<div class="card"><p>Examen: <b>2 textos</b> de 120–150 palabras (uno del bloque A y otro del B). Bolígrafo azul o negro, sin diccionario. Practica los 8 temas.</p>
+ let h=hd('Escribir','Write','1. Elige un tema. 2. Lee las ayudas. 3. Escribe 120–150 palabras. 4. Pulsa Revisar.','1. Pick a topic. 2. Read the helpers. 3. Write 120–150 words. 4. Press Check.')+`<div class="card"><p>Examen: <b>2 textos</b> de 120–150 palabras (uno del bloque A y otro del B). Bolígrafo azul o negro, sin diccionario. Practica los 8 temas.</p>
  <div class="row">${TOPICS.map(t=>`<button class="chip ${!S.sim&&S.topic===t.id?'on':''}" data-p="${t.id}">${t.id}. ${t.t.split(':')[0]}</button>`).join('')}</div>
- <button class="btn" id="sim">Simulacro: sacar 4 temas</button></div>`;
- if(S.sim){const[a,b]=S.sim;h+=`<div class="card"><p><b>Bloque A</b>: elige 1 · <b>Bloque B</b>: elige 1</p>
+ <button class="btn" id="sim">Simulacro · Practice exam: draw 4 topics</button></div>`;
+ if(S.sim){const[a,b]=S.sim;h+=`<div class="card"><p><b>Bloque A</b>: elige 1 · <b>Bloque B</b>: elige 1<br><span class="mut">Block A: pick one topic · Block B: pick one topic</span></p>
  <div class="row">${[...a,...b].map((id,i)=>`<span class="mut" style="align-self:center">${i===2?'|':''}</span><button class="chip ${S.pick&&S.pick.includes(id)?'on':''}" data-pk="${id}" data-b="${i<2?0:1}">${TOPICS.find(t=>t.id===id).t.split(':')[0]}</button>`).join('')}</div></div>`;
   (S.pick||[]).filter(Boolean).forEach(id=>h+=topicCard(TOPICS.find(t=>t.id===id)))}
  else h+=topicCard(cur);
@@ -446,14 +463,14 @@ let FQ=null,FD=null,FF=false;
 function fc(){
  const names=Object.keys(D),d=D[S.deck],known=ls.get('k_'+S.deck,[]);
  if(FD!==S.deck||!FQ){FQ=shuffle(d.map((_,i)=>i).filter(i=>!known.includes(i)));FD=S.deck;FF=false}
- let h=`<div class="card"><div class="row">${names.map(n=>`<button class="chip ${n===S.deck?'on':''}" data-d="${n}">${n}</button>`).join('')}</div>
- <div class="row"><button class="chip ${S.lang===1?'on':''}" data-l="1">English</button><button class="chip ${S.lang===2?'on':''}" data-l="2">Türkçe</button><button class="chip ${S.rev?'on':''}" id="rev">Empezar por la traducción</button></div></div>`;
+ let h=hd('Tarjetas','Flashcards','Toca la tarjeta para girarla. «Lo sé» si la sabes; «Otra vez» si no.','Tap the card to flip it. «I know it» if you know it; «Again» if not. Pick a deck below.')+`<div class="card"><p class="mut">Mazo · Deck</p><div class="row">${names.map(n=>`<button class="chip ${n===S.deck?'on':''}" data-d="${n}">${n}</button>`).join('')}</div>
+ <div class="row"><button class="chip ${S.lang===1?'on':''}" data-l="1">English</button><button class="chip ${S.lang===2?'on':''}" data-l="2">Türkçe</button><button class="chip ${S.rev?'on':''}" id="rev">Empezar por la traducción · Start with translation</button></div></div>`;
  if(!FQ.length)h+=`<div class="card"><h2>¡Mazo terminado! 🎉</h2><p>Sabes las ${d.length} tarjetas.</p><button class="btn p" id="rs">Empezar de nuevo</button></div>`;
  else{const c=d[FQ[0]],tr=c[S.lang],front=S.rev?tr:c[0],back=S.rev?c[0]:tr;
   h+=`<div class="card fl ${FF?'back':''}" id="card" role="button" tabindex="0">${esc(FF?back:front)}</div>
-  <p class="mut" style="text-align:center">${known.length} de ${d.length} sabidas · quedan ${FQ.length} · toca la tarjeta para girarla</p>
-  <div class="row" style="justify-content:center"><button class="btn no" id="ag">Otra vez</button><button class="btn ok" id="kn">Lo sé</button></div>
-  <p style="text-align:center"><button class="chip" id="rs">Reiniciar mazo</button></p>`}
+  <p class="mut" style="text-align:center">${known.length} de ${d.length} sabidas · known · quedan ${FQ.length} left</p>
+  <div class="row" style="justify-content:center"><button class="btn no" id="ag">Otra vez · Again</button><button class="btn ok" id="kn">Lo sé · I know it</button></div>
+  <p style="text-align:center"><button class="chip" id="rs">Reiniciar · Reset deck</button></p>`}
  $('#app').innerHTML=h;
  $$('[data-d]').forEach(b=>b.onclick=()=>{S.deck=b.dataset.d;FQ=null;fc()});
  $$('[data-l]').forEach(b=>b.onclick=()=>{S.lang=+b.dataset.l;FF=false;fc()});
@@ -469,13 +486,13 @@ let HQ=null,HR=null;
 function hu(){
  const miss=ls.get('miss',[]);
  if(!HQ||!HQ.length){const pool=S.hmode==='miss'?miss:FILL.map((_,i)=>i);HQ=shuffle(pool);HR=null}
- let h=`<div class="card"><div class="row"><button class="chip ${S.hmode==='all'?'on':''}" data-m="all">Todos (${FILL.length})</button><button class="chip ${S.hmode==='miss'?'on':''}" data-m="miss">Solo mis fallos (${miss.length})</button></div>
- <p class="mut">Aciertos: ${S.hs.ok} de ${S.hs.n}. Las tildes cuentan.</p></div>`;
+ let h=hd('Huecos','Fill in the blanks','Escribe la palabra que falta y pulsa Comprobar. Las tildes cuentan.','Type the missing word and press Check. Accents count. Wrong answers are saved so you can redo them.')+`<div class="card"><div class="row"><button class="chip ${S.hmode==='all'?'on':''}" data-m="all">Todos · All (${FILL.length})</button><button class="chip ${S.hmode==='miss'?'on':''}" data-m="miss">Solo mis fallos · Only my mistakes (${miss.length})</button></div>
+ <p class="mut">Aciertos · Correct: ${S.hs.ok} / ${S.hs.n}</p></div>`;
  if(!HQ.length)h+=`<div class="card"><p>No tienes fallos guardados. ¡Bien!</p></div>`;
  else{const it=FILL[HQ[0]];
   h+=`<div class="card"><p class="mut">${it[2]}</p><p class="big">${esc(it[0]).replace('___','<input class="a" id="ans" autocomplete="off" autocapitalize="off" spellcheck="false" '+(HR?'disabled':'')+'>')}</p>${S.en?`<p class="mut">🇬🇧 ${FT[HQ[0]]}<br>💡 ${RULE[it[2]]||''}</p>`:''}`;
-  if(HR)h+=`<div class="msg ${HR.k==='ok'?'ok':HR.k==='tilde'?'warn':'bad'}">${HR.k==='ok'?'¡Correcto!':HR.k==='tilde'?'Casi: revisa la tilde. Respuesta: ':'Respuesta: '}${HR.k==='ok'?'':'<b>'+it[1].split('|')[0]+'</b>'}</div><button class="btn p" id="nx">Siguiente</button>`;
-  else h+=`<button class="btn p" id="ck">Comprobar</button>`;
+  if(HR)h+=`<div class="msg ${HR.k==='ok'?'ok':HR.k==='tilde'?'warn':'bad'}">${HR.k==='ok'?'¡Correcto! · Correct!':HR.k==='tilde'?'Casi: revisa la tilde · Almost: check the accent. Answer: ':'Respuesta · Answer: '}${HR.k==='ok'?'':'<b>'+it[1].split('|')[0]+'</b>'}</div><button class="btn p" id="nx">Siguiente · Next</button>`;
+  else h+=`<button class="btn p" id="ck">Comprobar · Check</button>`;
   h+='</div>'}
  $('#app').innerHTML=h;
  $$('[data-m]').forEach(b=>b.onclick=()=>{S.hmode=b.dataset.m;HQ=null;S.hs={ok:0,n:0};hu()});
@@ -494,11 +511,11 @@ function hu(){
 let CR=null;
 function co(){
  const i=S.ci%FIX.length,it=FIX[i];
- let h=`<div class="card"><p class="mut">«Corrige al profesor»: frases de su correo a Brais (${i+1} de ${FIX.length}). Escribe la frase correcta.</p>
+ let h=hd('Corregir','Fix the mistakes',`Frases del correo del profesor (${i+1} de ${FIX.length}). Cada una tiene un error: escribe la frase correcta.`,'Sentences from the teacher\'s email. Each has a mistake: type the corrected sentence.')+`<div class="card">
  <p class="big red">${esc(it[0])}</p>${S.en?`<p class="mut">🇬🇧 ${FE[i]}</p>`:''}
  <input class="fix" id="fx" value="${CR?esc(CR.v):''}" autocomplete="off" autocapitalize="off" spellcheck="false" ${CR?'disabled':''} placeholder="Frase corregida">`;
- if(CR)h+=`<div class="msg ${CR.ok?'ok':'bad'}">${CR.ok?'¡Correcto!':'Correcta:'} <b>${esc(it[1])}</b></div><button class="btn p" id="nx">Siguiente</button>`;
- else h+=`<div class="row"><button class="btn p" id="ck">Comprobar</button><button class="btn" id="sh">Ver respuesta</button></div>`;
+ if(CR)h+=`<div class="msg ${CR.ok?'ok':'bad'}">${CR.ok?'¡Correcto! · Correct!':'Correcta · Correct:'} <b>${esc(it[1])}</b></div><button class="btn p" id="nx">Siguiente · Next</button>`;
+ else h+=`<div class="row"><button class="btn p" id="ck">Comprobar · Check</button><button class="btn" id="sh">Ver respuesta · Show answer</button></div>`;
  $('#app').innerHTML=h+'</div>';
  const norm=s=>s.trim().replace(/\s+/g,' ').replace(/[.!?»«"]+$/,'');
  const fx=$('#fx'),ck=$('#ck');
@@ -507,21 +524,20 @@ function co(){
 }
 
 /* ---------- GUÍA ---------- */
-function gu(){$('#app').innerHTML=`<div class="card"><h2>Guía rápida</h2><p class="mut">Resumen de las fichas de clase.</p>
-<details open><summary>🇬🇧 English: how to pass the writing exam</summary><ul><li>Two texts, 120–150 words each: one from block A, one from block B. Blue/black pen, no dictionary.</li><li>Write full sentences, not lists: <span class="red">✗ Soy Can. Soy sociable.</span> <span class="grn">✓ Soy Can y soy bastante sociable.</span></li><li>Plan 5–8 sentences per text and link them: y, también, además, pero, porque, por eso, primero, después, para terminar.</li><li>Typical mistakes the teacher marked: está/hay mixed up · un/una and plural -s · le gusta vs le gustan · en tarjeta (→ con) · por vs para · missing accents (qué, tú, té, también) · «su pelo» (→ el pelo).</li><li>Save 5 minutes at the end: count words, check accents, capitals and full stops.</li></ul></details>
-<details><summary>Ser · estar · hay</summary><ul><li><b>ser</b>: cómo es algo/alguien. Es una ciudad enorme. Mi amiga es simpática.</li><li><b>estar</b>: dónde está algo concreto. Mi casa está cerca del mar. Kadıköy está en la parte asiática.</li><li><b>hay</b>: existe (un/una/unos/muchos…). En Gálata hay una torre. <span class="red">✗ está una torre</span></li></ul></details>
-<details><summary>Es · tiene · lleva (aspecto físico)</summary><table><tr><td>ES</td><td>Es alto/a, joven, moreno/a, rubio/a, calvo/a</td></tr><tr><td>TIENE</td><td>Tiene el pelo largo y rizado · los ojos verdes · pecas</td></tr><tr><td>LLEVA</td><td>Lleva gafas / barba / bigote / pañuelo</td></tr></table><p><span class="red">✗ Tiene su pelo rubio</span> · <span class="grn">✓ Tiene el pelo rubio</span></p><p>muy · bastante · un poco + algo negativo (un poco serio/a)</p></details>
-<details><summary>Es / es de (ropa)</summary><ul><li><b>es</b> + adjetivo: La camiseta es roja / bonita / cómoda.</li><li><b>es de</b> + material o dibujo: es de lana, de algodón, de rayas, de cuadros.</li><li><b>lleva</b> + prenda: Lleva una camisa. (después de lleva no se dice es)</li><li>Colores: rojo/roja/rojos/rojas · verde/verdes · azul/azules · rosa no cambia.</li></ul></details>
-<details><summary>Gustar</summary><ul><li>(A mí) <b>me</b> · (a ti) <b>te</b> · (a él/ella) <b>le</b> · (a nosotros) <b>nos</b> · (a vosotros) <b>os</b> · (a ellos) <b>les</b></li><li><b>gusta</b> + singular o infinitivo: Me gusta el cine. Me gusta bailar.</li><li><b>gustan</b> + plural: Me gustan los gatos.</li><li>Igual: encantar, interesar, importar, molestar, doler, quedar.</li><li>Nunca: <span class="red">yo me gusta · se gusta · me gusta los gatos</span></li><li>Me gusta mucho la falda (no «me gusta la falda mucho»). No me gusta nada el café.</li></ul></details>
-<details><summary>También · tampoco · sí · no</summary><table><tr><th></th><th>igual</th><th>diferente</th></tr><tr><td>Vivo en Kadıköy.</td><td>Yo también.</td><td>Yo no.</td></tr><tr><td>No tengo coche.</td><td>Yo tampoco.</td><td>Yo sí.</td></tr><tr><td>Me gusta la pizza.</td><td>A mí también.</td><td>A mí no.</td></tr><tr><td>No me gusta el café.</td><td>A mí tampoco.</td><td>A mí sí.</td></tr></table></details>
-<details><summary>Por · para</summary><ul><li><b>para</b>: objetivo (para aprobar), destinatario (para mi madre), finalidad (gafas para ver mejor).</li><li><b>por</b>: causa (por el tráfico, por el frío, por reformas).</li></ul></details>
-<details><summary>A · al · a la · de · del · de la</summary><p>a + el = <b>al</b> · de + el = <b>del</b> · a la y de la no cambian. Posesión: el libro de Juan, el perro del profesor (no «Juan's»).</p></details>
-<details><summary>Muy · mucho</summary><p><b>muy</b> + adjetivo/adverbio (muy alto). <b>mucho/a/os/as</b> + nombre (muchas mezquitas) o después del verbo (me gusta mucho). Hace mucho frío.</p></details>
-<details><summary>Tildes</summary><table><tr><td>mi (benim) · mí (a mí)</td><td>tu · tú</td></tr><tr><td>el · él</td><td>te · té (çay)</td></tr><tr><td>que · qué (preguntas)</td><td>¿Cuánto? ¿Dónde? ¿Cómo? ¿Quién?</td></tr></table></details>
-<details><summary>Presente irregular</summary><ul><li>e→ie: querer, empezar, preferir, cerrar, pensar (quiero, empiezo)</li><li>o→ue: dormir, volver, poder, costar, encontrar (duermo, vuelvo)</li><li>e→i: pedir, repetir, servir (pido)</li><li>yo -go: hacer hago, poner pongo, salir salgo, traer traigo, tener tengo, venir vengo, decir digo</li><li>yo -zco: conocer conozco, traducir traduzco · saber sé · ir voy</li><li>nosotros/vosotros no cambian: volvemos, empezamos</li></ul></details>
-<details><summary>Tienda y usted</summary><ul><li>Siempre usted: ¿Qué desea? Perdone. Su tarjeta.</li><li>Con tarjeta · en efectivo · ¿Cuánto cuesta? / ¿Cuánto cuestan los pantalones? · Es para mi madre.</li><li>Está a la derecha. Quiero la verde. Me gusta mucho la falda. Es un poco cara.</li></ul></details>
-<details><summary>Conectores y código del profesor</summary><p>primero · después/luego · por último/para terminar · y · también · además · pero · sin embargo · porque · por eso</p><p><b>G</b> gramática · <b>O</b> ortografía · <b>V</b> vocabulario. Corrige con otro color, nunca con rojo.</p></details>
-</div>`}
+function gu(){$('#app').innerHTML=`<div class="card"><h2>Guía rápida <span class="mut">· Quick guide</span></h2><p class="mut">Tap a title to open it. Explanations in English, examples in Spanish with a translation.</p>
+<details open><summary>🇬🇧 How to pass the writing exam · Cómo aprobar</summary><ul><li>Two texts, 120–150 words each: one from block A, one from block B. Blue/black pen, no dictionary.</li><li>Write full sentences, not lists: <span class="red">✗ Soy Can. Soy sociable.</span> <span class="grn">✓ Soy Can y soy bastante sociable.</span></li><li>Plan 5–8 sentences per text and link them: <i>y, también, además, pero, porque, por eso, primero, después, para terminar</i>.</li><li>Mistakes the teacher marks most: está/hay mixed up · un/una and plural -s · le gusta vs le gustan · <i>en tarjeta</i> (→ con) · por vs para · missing accents (qué, tú, té, también) · <i>su pelo</i> (→ el pelo).</li><li>Keep 5 minutes at the end: count words, check accents, capitals and full stops.</li></ul></details>
+<details><summary>Ser · estar · hay · to be · there is</summary><ul><li><b>ser</b> = what something/someone is like. <i>Estambul es una ciudad enorme.</i> (Istanbul is a huge city.)</li><li><b>estar</b> = where something is. <i>Mi casa está cerca del mar.</i> (My house is near the sea.)</li><li><b>hay</b> = there is / there are (it exists). <i>En Gálata hay una torre.</i> (In Galata there is a tower.) <span class="red">✗ está una torre</span></li><li>Quick test: «there is a…» → hay. «Where is it?» → está. «What is it like?» → es.</li></ul></details>
+<details><summary>Es · tiene · lleva · describing people</summary><table><tr><td><b>ES</b> (is)</td><td>Es alto/a, joven, moreno/a, rubio/a, calvo/a (He is tall, young, dark-haired, blond, bald)</td></tr><tr><td><b>TIENE</b> (has)</td><td>Tiene el pelo largo y rizado · los ojos verdes · pecas (has long curly hair · green eyes · freckles)</td></tr><tr><td><b>LLEVA</b> (wears)</td><td>Lleva gafas / barba / bigote / pañuelo (wears glasses / a beard / a moustache / a headscarf)</td></tr></table><p><span class="red">✗ Tiene su pelo rubio</span> · <span class="grn">✓ Tiene el pelo rubio</span> (use «el», not «su»).</p><p>muy (very) · bastante (quite) · un poco (a bit) + a negative word: <i>un poco serio</i> (a bit serious).</p></details>
+<details><summary>Es / es de · clothes</summary><ul><li><b>es</b> + adjective: <i>La camiseta es roja.</i> (The T-shirt is red.)</li><li><b>es de</b> + material or pattern: <i>es de lana / de algodón / de rayas / de cuadros</i> (wool / cotton / striped / checked).</li><li><b>lleva</b> + clothes you wear: <i>Lleva una camisa.</i> (He/she wears a shirt.)</li><li>Colours: rojo/roja/rojos/rojas change; verde/azul only add -s (verdes, azules); rosa never changes.</li></ul></details>
+<details><summary>Gustar · liking things</summary><ul><li>It works backwards: the thing you like is the subject. <i>Me gusta el cine</i> = Cinema pleases me.</li><li>Pronouns: (a mí) <b>me</b> · (a ti) <b>te</b> · (a él/ella) <b>le</b> · (a nosotros) <b>nos</b> · (a vosotros) <b>os</b> · (a ellos) <b>les</b>.</li><li><b>gusta</b> + one thing or a verb: <i>Me gusta bailar.</i> (I like dancing.)</li><li><b>gustan</b> + several things: <i>Me gustan los gatos.</i> (I like cats.)</li><li>Same pattern: encantar (love), interesar, importar, molestar, doler.</li><li><span class="red">✗ yo me gusta · se gusta · me gusta los gatos</span></li><li><i>Me gusta mucho la falda.</i> · <i>No me gusta nada el café.</i> (I don't like coffee at all.)</li></ul></details>
+<details><summary>También · tampoco · me too / me neither</summary><table><tr><th>They say…</th><th>Same as you</th><th>Different</th></tr><tr><td>Vivo en Kadıköy.</td><td>Yo también. (me too)</td><td>Yo no.</td></tr><tr><td>No tengo coche.</td><td>Yo tampoco. (me neither)</td><td>Yo sí.</td></tr><tr><td>Me gusta la pizza.</td><td>A mí también.</td><td>A mí no.</td></tr><tr><td>No me gusta el café.</td><td>A mí tampoco.</td><td>A mí sí.</td></tr></table></details>
+<details><summary>Por · para · for / because of</summary><ul><li><b>para</b> = purpose or who it is for. <i>Estudio para aprobar.</i> (to pass) · <i>Es para mi madre.</i> (for my mother)</li><li><b>por</b> = cause or reason. <i>Llego tarde por el tráfico.</i> (because of the traffic)</li></ul></details>
+<details><summary>A · al · a la · de · del · de la · to / of</summary><p>a + el = <b>al</b> (<i>Voy al cine</i>, I go to the cinema). de + el = <b>del</b> (<i>el gato del niño</i>, the boy's cat). With «la» nothing changes: <i>a la playa, de la chica</i>. Spanish has no «'s»: always <i>el libro de Juan</i>.</p></details>
+<details><summary>Muy · mucho · very / a lot</summary><ul><li><b>muy</b> + adjective: <i>muy alto</i> (very tall). Never «mucho alto».</li><li><b>mucho/a/os/as</b> + noun: <i>muchas mezquitas</i> (many mosques). Also after a verb: <i>Me gusta mucho.</i> And <i>Hace mucho frío.</i></li></ul></details>
+<details><summary>Tildes · accents</summary><p>An accent can change the meaning, and the teacher marks it as a mistake.</p><table><tr><td>mi (my) · <b>mí</b> (me, after «a»)</td><td>tu (your) · <b>tú</b> (you)</td></tr><tr><td>el (the) · <b>él</b> (he)</td><td>te (you, object) · <b>té</b> (tea)</td></tr><tr><td>que (that) · <b>qué</b> (what? in questions)</td><td>¿Cuánto? ¿Dónde? ¿Cómo? ¿Quién? ¿Cuándo?</td></tr></table></details>
+<details><summary>Presente irregular · irregular verbs</summary><ul><li>e→ie: querer, empezar, preferir (quiero, empiezo, prefiero)</li><li>o→ue: dormir, volver, poder (duermo, vuelvo)</li><li>e→i: pedir, repetir (pido)</li><li>yo ends in -go: hacer hago, poner pongo, salir salgo, traer traigo, tener tengo, venir vengo, decir digo</li><li>yo ends in -zco: conocer conozco, traducir traduzco. Also: saber sé, ir voy.</li><li>The stem change does <b>not</b> happen with nosotros/vosotros: <i>volvemos, empezamos</i>.</li></ul></details>
+<details><summary>Tienda y usted · shopping and formal «you»</summary><ul><li>In a shop, staff use <b>usted</b>: <i>¿Qué desea?</i> (What would you like?)</li><li><i>Pago con tarjeta / en efectivo.</i> (by card / in cash) · <i>¿Cuánto cuestan los pantalones?</i> (How much are the trousers?)</li><li><i>Quiero la verde.</i> (I want the green one.) · <i>Es un poco cara.</i> (It is a bit expensive.)</li></ul></details>
+<details><summary>Conectores · linking words, and the teacher's code</summary><p><b>Order:</b> primero (first) · después / luego (then) · por último / para terminar (finally).<br><b>Add:</b> y (and) · también (also) · además (besides).<br><b>Contrast:</b> pero (but) · sin embargo (however).<br><b>Reason:</b> porque (because) · por eso (that is why).</p><p>Teacher's marking code: <b>G</b> grammar · <b>O</b> spelling · <b>V</b> vocabulary.</p></details></div>`}
 
 go();
 </script>
